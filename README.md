@@ -1,180 +1,146 @@
 # Gradient Descent Workshop: Foundations of Neural Networks
 
-## Overview
+## Team Members
 
-This workshop introduces students to **Gradient Descent**, a core
-optimization algorithm used in training neural networks. Students will
-explore how models learn by iteratively updating parameters to minimize
-a loss function.
-
-The workshop combines: - Mathematical intuition - Hands-on coding with
-PyTorch - Implementation challenges using TensorFlow and Keras -
-Reflective analysis across frameworks
+| Name | Student ID |
+|------|------------|
+| _Name 1_ | _ID_ |
+| _Name 2_ | _ID_ |
+| _Name 3_ | _ID_ |
 
 ------------------------------------------------------------------------
 
-## Learning Objectives
+## Workshop Description
 
-By the end of this workshop, students will be able to:
+This workshop introduces **gradient descent**, the optimization algorithm
+used to train neural networks. A model learns by repeatedly measuring how
+wrong its predictions are (the **loss**), computing the **gradient** of that
+loss with respect to its parameters, and stepping the parameters in the
+**negative gradient** direction:
 
-1.  **Understand Gradient Descent**
-    -   Explain gradient descent as an optimization algorithm
-    -   Interpret gradients as directions of steepest ascent/descent
-    -   Describe how learning rate affects convergence
-2.  **Connect Math to Neural Networks**
-    -   Relate loss functions to model performance
-    -   Compute gradients conceptually for simple models
-    -   Understand parameter updates in single- and multi-layer networks
-3.  **Apply Gradient Descent in Practice**
-    -   Use PyTorch to implement training loops
-    -   Understand automatic differentiation (`autograd`)
-    -   Visualize loss reduction over iterations
-4.  **Implement Across Frameworks**
-    -   Apply gradient descent using TensorFlow (`GradientTape`)
-    -   Use Keras high-level APIs and custom training loops
-    -   Compare abstraction levels across frameworks
-5.  **Critically Reflect on ML Frameworks**
-    -   Identify similarities and differences between PyTorch,
-        TensorFlow, and Keras
-    -   Discuss trade-offs in usability, flexibility, and control
+$$
+\theta_{t+1} = \theta_t - \eta \nabla_{\theta}\mathcal{L}(\theta_t)
+$$
 
-------------------------------------------------------------------------
+where $\eta$ is the learning rate.
 
-## Workshop Structure
+The notebook `GradientDescent_Workshop.ipynb` covers:
 
-### 1. Mathematical Foundations
-
--   Loss functions and optimization objectives
-
--   Gradient as slope and direction
-
--   Update rule:
-
-    \[ `\theta `{=tex}:= `\theta `{=tex}-
-    `\eta `{=tex}`\nabla`{=tex}\_`\theta `{=tex}L(`\theta`{=tex}) \]
-
--   Extension to multi-layer networks via backpropagation
+1. **Mathematical foundations**: loss functions, gradients, the update
+   rule, and backpropagation through multi-layer networks.
+2. **PyTorch (guided)**: autograd, manual training loops, `nn.Module`,
+   `torch.optim.SGD`, and a small multi-layer network.
+3. **TensorFlow and Keras (challenges)**: the same algorithm written with
+   `tf.GradientTape`, Keras `fit()`, and a Keras custom training loop.
+4. **Reflection**: conceptual, practical, and framework-comparison questions.
 
 ------------------------------------------------------------------------
 
-### 2. PyTorch Implementation (Guided)
+## Summary of Work Completed
 
-Students will: - Build a simple neural network - Define a loss
-function - Use PyTorch's `autograd` to compute gradients - Implement a
-training loop - Observe loss decreasing over iterations
+### Challenge A: Manual gradient descent in PyTorch
+- Trained a one-weight model $\hat{y} = wx$ on data from $y = 2x$.
+- Completed the five TODOs: forward pass, MSE loss, `loss.backward()`,
+  the update inside `torch.no_grad()`, and resetting gradients with
+  `w.grad.zero_()`.
+- **Result:** learned $w \approx 2.0000$, final loss $\approx 9 \times 10^{-13}$.
 
-------------------------------------------------------------------------
+### Challenge B: Gradient descent in TensorFlow (`tf.GradientTape`)
+- Trained $\hat{y} = xW + b$ on data from $y = 2x + 1$.
+- Recorded the forward pass and loss on a `GradientTape`, got the gradients
+  with `tape.gradient`, and updated the variables with `assign_sub`.
+- **Result:** loss dropped from 5.24 to about 0.02 in 300 epochs
+  ($W \approx 2.10$, $b \approx 0.70$). The bias converges slowly with
+  learning rate 0.01; more epochs or a larger learning rate bring it to 1.
 
-### 3. TensorFlow & Keras Challenges (Hands-On)
+### Challenge C1: Keras high-level API
+- Built a single `Dense(1)` model, compiled it with `SGD(learning_rate=0.01)`
+  and MSE loss, and trained it with `model.fit()`. Plotted the loss curve
+  from the `history` object.
+- **Result:** final loss about 0.005 ($w \approx 2.06$, $b \approx 0.82$).
 
-Students will: - Re-implement gradient descent using TensorFlow's
-`GradientTape` - Train a model using Keras `fit()` - Implement a custom
-training loop in Keras - Compare implementation complexity and
-flexibility
+### Challenge C2: Keras custom training loop
+- Trained a 1 → 8 (ReLU) → 1 network with our own loop: forward pass,
+  loss, `tape.gradient` over `model.trainable_weights`, and
+  `optimizer.apply_gradients`.
+- **Result:** loss dropped from 65.0 to about 0.004 in 200 epochs.
 
-------------------------------------------------------------------------
+### Reflection Challenge (Section 17)
+We answered all 15 questions in four sections:
+- **A. Conceptual understanding**: why the gradient points uphill, why we
+  subtract it, what the learning rate does, why training is iterative, and
+  why deep networks need backpropagation.
+- **B. Practical understanding**: vanishing gradients (including the
+  "dead" ReLU unit with zero gradient seen in Section 12), learning rates
+  that are too large, mini-batches, and resetting gradients in PyTorch.
+- **C. Framework comparison**: `backward()` vs `step()` in PyTorch,
+  the role of `GradientTape`, and what Keras `fit()` gives and hides.
+- **D. Synthesis**: gradient descent explained without equations, and
+  again through local linear approximation (first-order Taylor expansion).
 
-### 4. Reflection & Discussion
+### Other changes
+- Added inline comments to every challenge cell.
+- Fixed a typo in Section 1: the learning rate is $\eta$, not $\theta$.
+- Added team member names at the top of the notebook.
 
-Students will analyze: - How gradient descent behaves in practice - The
-role of automatic differentiation - Differences between frameworks -
-Trade-offs in abstraction vs control
-
-------------------------------------------------------------------------
-
-## Expected Student Work
-
-Students are expected to:
-
--   Follow and understand provided PyTorch examples
--   Complete partially implemented TensorFlow and Keras code
--   Debug and experiment with hyperparameters (learning rate, epochs)
--   Write short reflections addressing conceptual and practical insights
-
-------------------------------------------------------------------------
-
-## Deliverables
-
-Students should submit: - Completed notebook with working code - Answers
-to challenge tasks - Written reflection section
-
-------------------------------------------------------------------------
-
-## Suggested Extensions (Optional)
-
--   Experiment with different optimizers (SGD vs Adam)
--   Visualize loss landscapes
--   Apply gradient descent to deeper networks
-
-------------------------------------------------------------------------
-
-## References
-
--   PyTorch Documentation: https://docs.pytorch.org
--   TensorFlow Documentation: https://www.tensorflow.org
--   CS231n (Stanford): http://cs231n.stanford.edu
--   Deep Learning Book (Goodfellow et al.)
+### Key takeaway
+PyTorch, TensorFlow, and Keras all use the same steps: forward pass, loss,
+gradients, update. They differ in API design and in how much of the
+training loop they hide from you, not in the mathematics.
 
 ------------------------------------------------------------------------
 
-### ✅ 5. How to Correctly Install PyTorch
+## How to Run
 
-The correct installation depends on your OS, Python version, and whether you want GPU support.
+1. Create and activate a virtual environment:
 
-Below are the **official, recommended** commands.
+   ```bash
+   python -m venv .venv
+   ```
 
-***
+   ```bash
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   ```
 
-#### ✅ **1. CPU‑Only Installation (simplest)**
+2. Install the dependencies:
 
-If you do **not** need GPU support:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-```
+3. Open `GradientDescent_Workshop.ipynb` in Jupyter or VS Code, select the
+   `.venv` kernel, and run all cells.
 
-***
+Tested with Python 3.13, PyTorch 2.15, TensorFlow 2.21 (Keras 3.15), CPU only.
 
-#### ✅ **2. GPU Installation (NVIDIA CUDA)**
+### Installing PyTorch with GPU support (optional)
 
-### First, check your CUDA version:
+The CPU version is enough for this workshop. For an NVIDIA GPU, check your
+CUDA version first:
 
 ```bash
 nvidia-smi
 ```
 
-Then install the matching version, e.g.:
-
-#### ✅ For CUDA 12.1:
+Then install the matching build, for example CUDA 12.1:
 
 ```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install torch --index-url https://download.pytorch.org/whl/cu121
 ```
 
-#### ✅ For CUDA 11.8:
-
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-```
-
-***
-
-#### ✅ **3. Generic Install (lets pip choose CPU/GPU)**
-
-```bash
-pip install torch torchvision torchaudio
-```
-
-⚠️ This may be slower and sometimes fails on Windows, so prefer the index‑url commands above.
-
-***
-
-#### ✅ Verify Installation
-
-Run:
+Verify the installation:
 
 ```bash
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
+------------------------------------------------------------------------
 
+## References
+
+- PyTorch Documentation: https://docs.pytorch.org
+- TensorFlow Documentation: https://www.tensorflow.org
+- TensorFlow Guide, *Writing a training loop from scratch*:
+  https://www.tensorflow.org/guide/keras/writing_a_training_loop_from_scratch
+- CS231n (Stanford): http://cs231n.stanford.edu
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016)
